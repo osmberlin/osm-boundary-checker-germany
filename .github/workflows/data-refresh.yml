@@ -49,7 +49,7 @@ jobs:
       - name: Download previous rust sidecar metadata
         id: previous-rust-metadata
         continue-on-error: true
-        uses: dawidd6/action-download-artifact@v25
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: data-refresh.yml
           branch: main
@@ -61,7 +61,7 @@ jobs:
       - name: Download previous OSM pipeline state
         id: previous-osm-pipeline-state
         continue-on-error: true
-        uses: dawidd6/action-download-artifact@v25
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: data-refresh.yml
           branch: main
@@ -77,7 +77,7 @@ jobs:
       - name: Download previous DtP cache
         id: previous-dtp-cache
         continue-on-error: true
-        uses: dawidd6/action-download-artifact@v25
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: data-refresh.yml
           branch: main
@@ -148,7 +148,7 @@ jobs:
         if: steps.download-phase.outcome == 'failure'
         id: previous-osm-cache
         continue-on-error: true
-        uses: dawidd6/action-download-artifact@v25
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: data-refresh.yml
           branch: main
@@ -161,7 +161,7 @@ jobs:
         if: steps.download-phase.outcome == 'failure'
         id: previous-official-cache
         continue-on-error: true
-        uses: dawidd6/action-download-artifact@v25
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: data-refresh.yml
           branch: main
