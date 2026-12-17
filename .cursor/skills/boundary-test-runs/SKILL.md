@@ -49,7 +49,7 @@ bun run scripts/compare/compare-boundaries.ts -- --area hamburg-bezirke
 ## What to check after a run
 
 - `data/internal-compare-timing.jsonl` has `compare_run_start`, `compare_phase`, `compare_run_end`.
-- Slow phases are usually `load_osm`, `tippecanoe_main`, or `metrics` for larger datasets.
+- Slow phases are usually `load_osm`, `manby_main`, or `metrics` for larger datasets.
 - `output/features/` should contain per-feature detail shards for each dataset.
 
 ## Fast troubleshooting

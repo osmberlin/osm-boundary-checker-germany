@@ -112,7 +112,7 @@ export const de = {
       { name: 'MapLibre GL', href: 'https://maplibre.org/' },
       { name: 'PMTiles', href: 'https://github.com/protomaps/PMTiles' },
       { name: 'Recharts', href: 'https://recharts.org/' },
-      { name: 'Tippecanoe', href: 'https://github.com/felt/tippecanoe' },
+      { name: 'manby', href: 'https://github.com/birkskyum/manby' },
       { name: 'osmium-tool', href: 'https://osmcode.org/osmium-tool/' },
       { name: 'GDAL/OGR', href: 'https://gdal.org/' },
     ],
@@ -588,7 +588,7 @@ export const de = {
       },
     },
     noPmtiles:
-      'Kein Kachel-Archiv (comparison.pmtiles) vorhanden — Vergleich mit Geometrien ausführen (tippecanoe erforderlich).',
+      'Kein Kachel-Archiv (comparison.pmtiles) vorhanden — Vergleich mit Geometrien ausführen (manby erforderlich).',
     liveSourcesSectionAria: 'Live-Attribute von amtlichen Diensten und OSM',
     liveSourcesSectionTitle: 'Weitere Live-Daten',
     liveSourcesSectionLead:

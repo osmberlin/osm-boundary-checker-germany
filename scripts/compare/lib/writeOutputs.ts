@@ -53,11 +53,7 @@ import type {
 } from './compare.ts'
 import { computeMeanIou } from './metrics/index.ts'
 import type { OfficialLicenseOutputs } from './officialLicenses.ts'
-import {
-  runTippecanoe,
-  TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM,
-  TIPPECANOE_LAYER,
-} from './runTippecanoe.ts'
+import { runManby, DIFF_ARCHIVE_MIN_ZOOM, TILE_LAYER } from './runManby.ts'
 import { calculateDiffBatchWithRust } from './rustGeomSidecar.ts'
 import { wikidataShardForRow } from './wikidataShard.ts'
 
@@ -434,7 +430,7 @@ export function buildStaticPayloadBase(
     ...(sourceKind !== 'official' ? { sourceKind } : {}),
     hasPmtiles,
     hasUnmatchedPmtiles,
-    tippecanoeLayer: TIPPECANOE_LAYER,
+    tippecanoeLayer: TILE_LAYER,
     sourceMetadata: {
       official: officialLicenses
         ? { ...sourceMetadata.official, osmCompatibility: officialLicenses.datasetOsmCompatibility }
@@ -616,7 +612,7 @@ export type WriteOutputsOptions = {
   ogcInspectSources?: OgcWfsInspectSource[]
   compareRulesSummary?: CompareRulesSummary | null
   mapMinZoom: number
-  /** `compare.tileMaxZoom`: highest PMTiles zoom of every archive; Tippecanoe's default when unset. */
+  /** `compare.tileMaxZoom`: highest PMTiles zoom of every archive; manby's default when unset. */
   tileMaxZoom?: number | undefined
   /** `compare.officialForEdit`: `osm_compatible` writes edit GeoJSON only for rows OSM may use. */
   officialForEdit?: 'all' | 'osm_compatible'
@@ -718,29 +714,29 @@ export function writeOutputs({
     mkdirSync(buildDir, { recursive: true })
     writeFileSync(overlayFgbPath, geojson.serialize(overlayFc))
     try {
-      // Tippecanoe: shared argv from `tippecanoeArgs` (layer, low-detail, simplification, shared nodes).
+      // manby: shared argv from `manbyArgs` (layer, low-detail, simplification, shared nodes).
       // Only `--minimum-zoom` differs per archive — see diff / unmatched below.
-      console.log(`[writeOutputs] starting tippecanoe_main features=${overlayFc.features.length}`)
-      const tTippecanoeMain = Date.now()
-      instrumentation?.setInFlightPhase?.('tippecanoe_main')
-      instrumentation?.checkpoint?.('before_tippecanoe_main', {
+      console.log(`[writeOutputs] starting manby_main features=${overlayFc.features.length}`)
+      const tManbyMain = Date.now()
+      instrumentation?.setInFlightPhase?.('manby_main')
+      instrumentation?.checkpoint?.('before_manby_main', {
         features: overlayFc.features.length,
       })
       // `--minimum-zoom` = area `compare.minZoom` (also in `filterConfigSummary.minZoom` for the report).
-      runTippecanoe(overlayFgbPath, pmtilesPath, {
+      runManby(overlayFgbPath, pmtilesPath, {
         minZoom: mapMinZoom,
         maxZoom: tileMaxZoom,
       })
-      const tippecanoeMs = Date.now() - tTippecanoeMain
-      phaseLogger?.('tippecanoe_main', tippecanoeMs, {
+      const manbyMs = Date.now() - tManbyMain
+      phaseLogger?.('manby_main', manbyMs, {
         features: overlayFc.features.length,
       })
       console.log(
-        `[writeOutputs] tippecanoe_main done features=${overlayFc.features.length} elapsedMs=${tippecanoeMs}`,
+        `[writeOutputs] manby_main done features=${overlayFc.features.length} elapsedMs=${manbyMs}`,
       )
-      instrumentation?.checkpoint?.('after_tippecanoe_main', {
+      instrumentation?.checkpoint?.('after_manby_main', {
         features: overlayFc.features.length,
-        elapsedMs: tippecanoeMs,
+        elapsedMs: manbyMs,
       })
       hasPmtiles = true
     } finally {
@@ -775,22 +771,22 @@ export function writeOutputs({
     writeFileSync(diffFgbPath, geojson.serialize(diffFcForEncode))
     try {
       console.log(
-        `[writeOutputs] starting tippecanoe_diff ${JSON.stringify(diffEncodeNote)} featuresWritten=${diffFcForEncode.features.length}`,
+        `[writeOutputs] starting manby_diff ${JSON.stringify(diffEncodeNote)} featuresWritten=${diffFcForEncode.features.length}`,
       )
-      const tTippecanoeDiff = Date.now()
-      instrumentation?.setInFlightPhase?.('tippecanoe_diff')
-      instrumentation?.checkpoint?.('before_tippecanoe_diff', diffEncodeNote)
-      // Same shared argv as main; only minimum zoom differs (fixed z12+ — see `TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM`).
-      runTippecanoe(diffFgbPath, pmtilesDiffPath, {
-        minZoom: TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM,
+      const tManbyDiff = Date.now()
+      instrumentation?.setInFlightPhase?.('manby_diff')
+      instrumentation?.checkpoint?.('before_manby_diff', diffEncodeNote)
+      // Same shared argv as main; only minimum zoom differs (fixed z12+ — see `DIFF_ARCHIVE_MIN_ZOOM`).
+      runManby(diffFgbPath, pmtilesDiffPath, {
+        minZoom: DIFF_ARCHIVE_MIN_ZOOM,
         maxZoom: tileMaxZoom,
       })
-      const tippecanoeDiffMs = Date.now() - tTippecanoeDiff
-      phaseLogger?.('tippecanoe_diff', tippecanoeDiffMs, diffEncodeNote)
-      console.log(`[writeOutputs] tippecanoe_diff done elapsedMs=${tippecanoeDiffMs}`)
-      instrumentation?.checkpoint?.('after_tippecanoe_diff', {
+      const manbyDiffMs = Date.now() - tManbyDiff
+      phaseLogger?.('manby_diff', manbyDiffMs, diffEncodeNote)
+      console.log(`[writeOutputs] manby_diff done elapsedMs=${manbyDiffMs}`)
+      instrumentation?.checkpoint?.('after_manby_diff', {
         ...diffEncodeNote,
-        elapsedMs: tippecanoeDiffMs,
+        elapsedMs: manbyDiffMs,
       })
     } finally {
       try {
@@ -815,22 +811,22 @@ export function writeOutputs({
     mkdirSync(buildDir, { recursive: true })
     writeFileSync(unmatchedFgbPath, geojson.serialize(unmatchedFc))
     try {
-      const tTippecanoeUnmatched = Date.now()
-      instrumentation?.setInFlightPhase?.('tippecanoe_unmatched')
-      instrumentation?.checkpoint?.('before_tippecanoe_unmatched', {
+      const tManbyUnmatched = Date.now()
+      instrumentation?.setInFlightPhase?.('manby_unmatched')
+      instrumentation?.checkpoint?.('before_manby_unmatched', {
         features: unmatchedFc.features.length,
       })
       // Same shared argv as main overlay; same `minZoom` as overlay (`compare.minZoom`).
-      runTippecanoe(unmatchedFgbPath, unmatchedPmtilesPath, {
+      runManby(unmatchedFgbPath, unmatchedPmtilesPath, {
         minZoom: mapMinZoom,
         maxZoom: tileMaxZoom,
       })
-      phaseLogger?.('tippecanoe_unmatched', Date.now() - tTippecanoeUnmatched, {
+      phaseLogger?.('manby_unmatched', Date.now() - tManbyUnmatched, {
         features: unmatchedFc.features.length,
       })
-      instrumentation?.checkpoint?.('after_tippecanoe_unmatched', {
+      instrumentation?.checkpoint?.('after_manby_unmatched', {
         features: unmatchedFc.features.length,
-        elapsedMs: Date.now() - tTippecanoeUnmatched,
+        elapsedMs: Date.now() - tManbyUnmatched,
       })
       hasUnmatchedPmtiles = true
     } finally {

@@ -4,7 +4,7 @@ const strict = process.env.KNIP_STRICT === '1'
 
 export default {
   ignore: ['.agents/**', '.cursor/**'],
-  ignoreBinaries: ['ogr2ogr', 'osmium', 'rustc', 'tippecanoe'],
+  ignoreBinaries: ['manby', 'ogr2ogr', 'osmium', 'rustc'],
   ignoreDependencies: ['bun-plugin-react-compiler', 'bun-plugin-tailwind'],
   ignoreFiles: [
     'report/src/App.css',

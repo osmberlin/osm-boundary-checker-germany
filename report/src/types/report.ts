@@ -187,7 +187,7 @@ export type ComparisonForReport = {
   hasPmtiles: boolean
   /** PMTiles for `unmatchedOsm` geometries (`output/unmatched.pmtiles`), when non-empty. */
   hasUnmatchedPmtiles?: boolean
-  /** MapLibre `source-layer` name (matches tippecanoe `-l`). */
+  /** MapLibre `source-layer` name (matches manby `--layer`). */
   tippecanoeLayer: string
   /**
    * Embedded at compare time. `official` is full provenance from the official vendor source.

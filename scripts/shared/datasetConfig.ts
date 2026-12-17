@@ -70,14 +70,14 @@ const compareSchema = z
      */
     candidateShrinkFactor: z.number().finite().positive().max(1).optional(),
     /**
-     * Lowest zoom for PMTiles generation (Tippecanoe `--minimum-zoom` when > 0) and map
+     * Lowest zoom for PMTiles generation (manby `--minimum-zoom` when > 0) and map
      * `minZoom` lock; must match current `--maximum-zoom` cap (15). Use `0` when tiles
      * should be available from world view.
      */
     minZoom: z.number().int().min(0).max(15),
     /**
-     * Highest PMTiles zoom (Tippecanoe `--maximum-zoom`); the map overzooms above it. Default is
-     * Tippecanoe's own (14). Lower values shrink the archives a lot (DtP LSG: z13 is ~40 % of z14).
+     * Highest PMTiles zoom (manby `--maximum-zoom`); the map overzooms above it. Default is
+     * manby's own (14). Lower values shrink the archives a lot (DtP LSG: z13 is ~40 % of z14).
      * At least 12, the fixed minimum of `comparison-diff.pmtiles`.
      */
     tileMaxZoom: z.number().int().min(12).max(15).optional(),

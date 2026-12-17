@@ -6,7 +6,8 @@ Compare official administrative boundaries with OpenStreetMap per configured dat
 
 - Bun
 - Rust toolchain
-- `osmium-tool`, GDAL (`ogr2ogr`), `tippecanoe`, `unzip`
+- `osmium-tool`, GDAL (`ogr2ogr`), `unzip`
+- [manby](https://github.com/birkskyum/manby) builds the PMTiles: `cargo install manby --version 0.2.10 --locked`. CI pins the same version in [`scripts/ci/install-manby.sh`](scripts/ci/install-manby.sh).
 
 ## Quick start
 

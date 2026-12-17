@@ -62,17 +62,17 @@ const WRITE_OUTPUTS_RULES: Rule[] = [
   {
     pattern: 'output/_build/overlay.fgb',
     behavior: 'removed_or_ephemeral',
-    why: 'temporary Tippecanoe input removed after comparison.pmtiles generation',
+    why: 'temporary manby input removed after comparison.pmtiles generation',
   },
   {
     pattern: 'output/_build/diff.fgb',
     behavior: 'removed_or_ephemeral',
-    why: 'temporary Tippecanoe input removed after comparison-diff.pmtiles generation',
+    why: 'temporary manby input removed after comparison-diff.pmtiles generation',
   },
   {
     pattern: 'output/_build/unmatched.fgb',
     behavior: 'removed_or_ephemeral',
-    why: 'temporary Tippecanoe input removed after pmtiles generation',
+    why: 'temporary manby input removed after pmtiles generation',
   },
   {
     pattern: 'output/_build/',

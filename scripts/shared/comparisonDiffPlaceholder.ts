@@ -1,7 +1,7 @@
 import type { FeatureCollection } from 'geojson'
 
 /**
- * Tippecanoe refuses an empty FeatureCollection ("Did not read any valid geometries").
+ * manby refuses an empty FeatureCollection ("Did not read any valid geometries").
  * When the compare run has overlay polygons but no drawable symmetric-diff polygons, we
  * still emit `output/comparison-diff.pmtiles` by encoding this single **Point** at the
  * overlay bbox north-east corner. It uses a `featureId` that never appears in real rows,

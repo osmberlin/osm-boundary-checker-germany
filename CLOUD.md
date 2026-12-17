@@ -28,7 +28,7 @@ When working on download, extract, compare, or nightly refresh, install system t
 cargo build --release --manifest-path rust/geom-sidecar/Cargo.toml
 ```
 
-`install-processing-tools.sh` installs `osmium-tool`, `gdal-bin` (`ogr2ogr`), `tippecanoe`, and `unzip` — the same packages as CI ([`.github/workflows/data-refresh.yml`](.github/workflows/data-refresh.yml)). The default cloud base image already includes a Rust toolchain (`cargo`).
+`install-processing-tools.sh` installs `osmium-tool`, `gdal-bin` (`ogr2ogr`), `manby`, and `unzip` — the same packages as CI ([`.github/workflows/data-refresh.yml`](.github/workflows/data-refresh.yml)). The default cloud base image already includes a Rust toolchain (`cargo`).
 
 ## Verify the environment
 
@@ -72,9 +72,9 @@ For more runbooks and troubleshooting, see [`.cursor/skills/boundary-test-runs/S
 
 [README.md](README.md) lists all local prerequisites. In cloud:
 
-| Tool                                       | When                                                    |
-| ------------------------------------------ | ------------------------------------------------------- |
-| Bun + JS deps                              | Every boot (`environment.json`)                         |
-| Rust toolchain                             | On base image                                           |
-| `osmium-tool`, GDAL, `tippecanoe`, `unzip` | On demand (`.cursor/cloud/install-processing-tools.sh`) |
-| Rust geom sidecar binary                   | On demand (`cargo build --release`)                     |
+| Tool                                  | When                                                    |
+| ------------------------------------- | ------------------------------------------------------- |
+| Bun + JS deps                         | Every boot (`environment.json`)                         |
+| Rust toolchain                        | On base image                                           |
+| `osmium-tool`, GDAL, `manby`, `unzip` | On demand (`.cursor/cloud/install-processing-tools.sh`) |
+| Rust geom sidecar binary              | On demand (`cargo build --release`)                     |

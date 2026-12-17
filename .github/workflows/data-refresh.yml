@@ -114,7 +114,11 @@ jobs:
       - name: Install system tools for pipeline
         run: |
           sudo apt-get update
-          sudo apt-get install -y osmium-tool gdal-bin tippecanoe unzip
+          sudo apt-get install -y osmium-tool gdal-bin unzip
+
+      # Builds the PMTiles; version and checksum are pinned in the script.
+      - name: Install manby
+        run: bash scripts/ci/install-manby.sh
 
       - name: Build rust geom sidecar
         run: |

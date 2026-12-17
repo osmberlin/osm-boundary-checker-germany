@@ -109,7 +109,7 @@ export default function MapPane({
    */
   mapId?: string
   /**
-   * Lowest zoom allowed (MapLibre `minZoom`); must match `compare.minZoom` / Tippecanoe
+   * Lowest zoom allowed (MapLibre `minZoom`); must match `compare.minZoom` / manby
    * `--minimum-zoom` when > 0; use `0` for no floor.
    */
   mapMinZoom: number

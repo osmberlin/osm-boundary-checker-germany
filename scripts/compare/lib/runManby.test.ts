@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test'
-import { tippecanoeArgs, TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM } from './runTippecanoe.ts'
+import { manbyArgs, DIFF_ARCHIVE_MIN_ZOOM } from './runManby.ts'
 
-describe('tippecanoeArgs', () => {
+describe('manbyArgs', () => {
   test('omits minimum-zoom when minZoom is zero', () => {
-    const args = tippecanoeArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 0 })
+    const args = manbyArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 0 })
     expect(args.some((x) => x.startsWith('--minimum-zoom'))).toBe(false)
   })
 
   test('inserts --minimum-zoom before detail/simplification flags when minZoom > 0', () => {
-    const args = tippecanoeArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 5 })
+    const args = manbyArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 5 })
     const layerI = args.findIndex((x) => x === 'boundaries')
     const minI = args.findIndex((x) => x.startsWith('--minimum-zoom='))
     const lowDetailI = args.findIndex((x) => x.startsWith('--low-detail='))
@@ -21,14 +21,14 @@ describe('tippecanoeArgs', () => {
   })
 
   test('uses diff-archive minimum zoom when requested', () => {
-    const args = tippecanoeArgs('/tmp/in.fgb', '/tmp/out.pmtiles', {
-      minZoom: TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM,
+    const args = manbyArgs('/tmp/in.fgb', '/tmp/out.pmtiles', {
+      minZoom: DIFF_ARCHIVE_MIN_ZOOM,
     })
-    expect(args.some((x) => x === `--minimum-zoom=${TIPPECANOE_DIFF_ARCHIVE_MIN_ZOOM}`)).toBe(true)
+    expect(args.some((x) => x === `--minimum-zoom=${DIFF_ARCHIVE_MIN_ZOOM}`)).toBe(true)
   })
 
   test('uses defaults-first simplification/detail policy', () => {
-    const args = tippecanoeArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 0 })
+    const args = manbyArgs('/tmp/in.fgb', '/tmp/out.pmtiles', { minZoom: 0 })
     expect(args).toContain('--no-simplification-of-shared-nodes')
     expect(args).toContain('--simplify-only-low-zooms')
     expect(args).toContain('--low-detail=9')
