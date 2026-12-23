@@ -393,6 +393,18 @@
         "meanIou": 0.9673068378909357,
         "matched": 8026,
         "unmatchedOsm": 194,
+        "issues": 3055,
+        "reviews": 343,
+        "staleOfficialKey": 0
+      }
+    },
+    {
+      "id": "2026-12-23",
+      "summary": {
+        "totalRows": 9165,
+        "meanIou": 0.9673068555333401,
+        "matched": 8026,
+        "unmatchedOsm": 194,
         "reviews": 343,
         "issues": 3055,
         "staleOfficialKey": 0
